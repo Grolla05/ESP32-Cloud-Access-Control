@@ -1,0 +1,47 @@
+* Modelos simplificados, usados somente na simulacao do LTspice.
+* Nao representam o hardware real: servem para o esquema "fechar" e simular (.op).
+
+* ESP32 DevKit: regulador interno (VIN -> 3V3), botoes com pull-up interno (~45k),
+* I2C em alta impedancia e as 4 saidas em nivel ALTO (3,3 V com ~25 ohm de saida),
+* ou seja, o estado "acesso liberado + bip": LEDs, buzzer e rele ligados.
+.subckt ESP32_ACCESS B1 B2 B3 B4 SDA SCL LEDG LEDR BUZ RELE VIN V33 GNDP
+R_VIN VIN GNDP 250
+V_REG V33 GNDP 3.3
+R_B1 V33 B1 45k
+R_B2 V33 B2 45k
+R_B3 V33 B3 45k
+R_B4 V33 B4 45k
+R_SDA SDA GNDP 100Meg
+R_SCL SCL GNDP 100Meg
+V_G G_INT GNDP 3.3
+R_G G_INT LEDG 25
+V_R R_INT GNDP 3.3
+R_R R_INT LEDR 25
+V_B B_INT GNDP 3.3
+R_BZ B_INT BUZ 25
+V_L L_INT GNDP 3.3
+R_L L_INT RELE 25
+.ends ESP32_ACCESS
+
+* OLED SSD1306 I2C (o modulo traz pull-ups de SDA/SCL)
+.subckt OLED_I2C SDA SCL VCC GNDP
+R_VCC VCC GNDP 5k
+R_SDA VCC SDA 10k
+R_SCL VCC SCL 10k
+.ends OLED_I2C
+
+* Botao normalmente aberto
+.subckt BTN P1 P2
+R1 P1 P2 1G
+.ends BTN
+
+* Buzzer passivo magnetico (~42 ohm de bobina)
+.subckt BUZZER P N
+R1 P N 42
+.ends BUZZER
+
+* Modulo rele 5 V: entrada ~2,2k (transistor/opto) e bobina ~70 ohm
+.subckt RELE_MOD IN VCC GNDP
+R_IN IN GNDP 2.2k
+R_COIL VCC GNDP 70
+.ends RELE_MOD

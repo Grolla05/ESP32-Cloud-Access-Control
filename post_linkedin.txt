@@ -1,0 +1,22 @@
+Montei um controle de acesso com ESP32 que registra cada tentativa numa planilha do Google. 🔐
+
+A ideia: um teclado de quatro botões onde a senha é uma sequência de toques. Acertou, a trava abre; errou três vezes, o teclado bloqueia, e cada novo bloqueio dura o dobro do anterior.
+
+O que tem no projeto:
+• Senha guardada só como hash SHA-256 (nunca em texto puro no código)
+• Bloqueio com backoff crescente: 30 s, 60 s, 2 min… até 15 min, e sobrevive a um reboot
+• Feedback com LEDs, buzzer e OLED mostrando só ****
+• Horário real via NTP em cada evento
+• Log por HTTP POST JSON para um Web App do Google Apps Script, sem servidor próprio
+• Fila offline gravada na memória flash (NVS): sem Wi-Fi, nada se perde
+• Lógica separada do hardware, com 56 testes automatizados (Unity)
+• CI no GitHub Actions: roda os testes e compila o firmware para ESP32 a cada push
+• Esquemático no LTspice e documentação no GitHub
+
+O que mais me chamou atenção: o Apps Script responde ao POST com um redirect 302, e o ESP32 precisa seguir esse redirect trocando para GET para ler a resposta. Com isso entendido, dá para garantir que um evento só sai da fila quando a planilha confirmou que gravou.
+
+Código, esquemático e o script da planilha no GitHub: https://github.com/Grolla05/ESP32-Cloud-Access-Control
+
+[adicionar foto/vídeo da montagem]
+
+#ESP32 #Arduino #IoT #Embedded #GoogleAppsScript #CyberSecurity #EngenhariaDeControleEAutomação #Maker #Portfólio
