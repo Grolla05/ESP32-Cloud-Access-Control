@@ -35,10 +35,6 @@ R_SCL VCC SCL 10k
 R1 P1 P2 1G
 .ends BTN
 
-* Buzzer passivo magnetico (~42 ohm de bobina)
-.subckt BUZZER P N
-R1 P N 42
-.ends BUZZER
 
 * Modulo rele 5 V: entrada ~2,2k (transistor/opto) e bobina ~70 ohm
 .subckt RELE_MOD IN VCC GNDP
