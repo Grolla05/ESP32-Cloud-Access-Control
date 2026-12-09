@@ -42,6 +42,7 @@ Copie `secrets_example.h` para `secrets.h` (mesma pasta; está no `.gitignore`, 
 | `LOG_TOKEN` | Igual à propriedade `LOG_TOKEN` do script |
 | `DISPOSITIVO` | Nome deste teclado na planilha (`porta-01`) |
 | `SENHA_SAL`, `SENHA_HASH` | Saída do `gerar_hash.py` (o hash de exemplo é público: troque) |
+| `LOG_TLS_INSEGURO` *(opcional)* | Desliga a validação do certificado; só para diagnóstico |
 | `FUSO_POSIX`, `FUSO_MINUTOS` | Fuso: `"<-03>3"` e `-180` para Brasília |
 
 ## Compilação por linha de comando (igual ao CI)

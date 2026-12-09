@@ -12,6 +12,7 @@ Toda a lógica de decisão fica em `.h/.cpp` de C++ puro, **sem `Arduino.h`**, c
 | `evento_json.h/.cpp` | `eventoParaJson()`: JSON do POST, com escape de strings |
 | `timestamp.h/.cpp` | Epoch → ISO 8601 com fuso, formato curto da OLED e durações |
 | `debounce.h/.cpp` | Debounce dos botões |
+| `google_ca.h` | Raízes GTS R1/R4 (PEM) para validar o HTTPS do Google |
 | `sketch_cloud_access_control.ino` | Botões, LEDs, buzzer, relé, OLED, Wi-Fi, NTP, HTTPS e NVS |
 
 ## Senha e bloqueio
@@ -54,11 +55,11 @@ evento ─► FilaLog ─► eventoParaJson() ─► HTTPS POST ─► Apps Scri
 ```
 
 - **Wi-Fi** não bloqueante, com nova tentativa a cada 10 s.
-- **NTP:** `configTzTime(FUSO_POSIX, "pool.ntp.org", "time.google.com")` ao conectar; o envio espera até 30 s pelo NTP antes do primeiro log.
+- **NTP:** `configTzTime(FUSO_POSIX, "pool.ntp.org", "time.google.com")` ao conectar. Com o certificado validado, o envio só começa depois do NTP (a validade do certificado depende do relógio).
 - **Redirect 302:** o Apps Script responde ao POST com um redirect. Com `http.setFollowRedirects(HTTPC_STRICT_FOLLOW_REDIRECTS)`, o `HTTPClient` segue o 302 trocando para GET sem corpo, que é o que o Google espera, e lê o JSON da resposta.
 - **Entrega:** o evento só sai da fila com `{"ok":true}`. Falhou? O intervalo dobra até 60 s.
 - **Sem travar o teclado:** o POST bloqueia 1–3 s, então só acontece com o teclado ocioso (ninguém digitando, sem feedback na tela, sem som).
-- **TLS:** `WiFiClientSecure::setInsecure()` (cifra, mas não valida o certificado).
+- **TLS:** `WiFiClientSecure::setCACert(GOOGLE_ROOT_CA)` valida a cadeia `*.google.com ← WE2 ← GTS Root R4` (ECDSA) ou `WR2 ← GTS Root R1` (RSA). As duas raízes valem até 2036. `#define LOG_TLS_INSEGURO` no `secrets.h` volta para `setInsecure()` só para diagnóstico.
 
 ## Apps Script (`apps_script/Code.gs`)
 

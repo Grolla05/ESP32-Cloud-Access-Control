@@ -34,6 +34,7 @@
 #include "fila_log.h"
 #include "evento_json.h"
 #include "timestamp.h"
+#include "google_ca.h"
 
 #define OLED_LARGURA   128
 #define OLED_ALTURA     64
@@ -221,7 +222,11 @@ bool enviarEvento(const Evento& e) {
   if (!n) return false;
 
   WiFiClientSecure cliente;
-  cliente.setInsecure();  // sem validar certificado (ver README: Segurança)
+#ifdef LOG_TLS_INSEGURO
+  cliente.setInsecure();  // modo de teste: cifra, mas não confere o servidor
+#else
+  cliente.setCACert(GOOGLE_ROOT_CA);  // valida a cadeia até as raízes GTS R1/R4
+#endif
   HTTPClient http;
   http.setFollowRedirects(HTTPC_STRICT_FOLLOW_REDIRECTS);
   http.setTimeout(HTTP_TIMEOUT_MS);
@@ -241,7 +246,11 @@ void processarEnvio() {
   if (fila.vazia() || WiFi.status() != WL_CONNECTED) return;
   // Não envia com alguém digitando ou com feedback na tela: o POST bloqueia ~1–3 s.
   if (controle.digitados() > 0 || tela != Tela::Ocioso || somAtual) return;
+#ifdef LOG_TLS_INSEGURO
   if (!ntpOk && millis() < 30000UL) return;  // dá ~30 s pro NTP antes do primeiro log
+#else
+  if (!ntpOk) return;  // validar certificado exige relógio certo (validade do cert)
+#endif
   if (millis() - ultimoEnvio < intervaloEnvio) return;
   ultimoEnvio = millis();
 
