@@ -38,10 +38,10 @@ O **Cloud Access Control** é um teclado de acesso com quatro botões: a senha �
 
 - Senha guardada só como **hash SHA-256** com sal (`secrets.h`), comparado em tempo constante; o log registra quantos dígitos, nunca quais
 - **Bloqueio com backoff**: 3 erros seguidos travam por 30 s, depois 60 s, 2 min… até 15 min, e o estado sobrevive a um reboot
-- Log por **HTTPS POST JSON** no Google Apps Script, seguindo o redirect 302 com `HTTPC_STRICT_FOLLOW_REDIRECTS`
+- Log por **HTTPS POST JSON** no Google Apps Script, com o certificado validado pelas raízes GTS (`setCACert`) e o redirect 302 seguido com `HTTPC_STRICT_FOLLOW_REDIRECTS`
 - **Fila offline na NVS** (`Preferences`): o evento só sai da fila quando a planilha confirma `{"ok":true}`; reenvio sem duplicar (`seq`)
 - Feedback com LEDs, buzzer por `ledcWriteTone` e OLED mostrando só `* * _ _`
-- Lógica em C++ puro, sem `Arduino.h`, com **56 testes Unity** e CI que compila o firmware
+- Lógica em C++ puro, sem `Arduino.h`, com **60 testes Unity** e CI que compila o firmware
 
 ## 🚀 Começar
 

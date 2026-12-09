@@ -9,6 +9,9 @@
 #define LOG_URL   "https://script.google.com/macros/s/SEU_ID_DE_IMPLANTACAO/exec"
 // Token compartilhado: o mesmo valor vai na propriedade LOG_TOKEN do script.
 #define LOG_TOKEN "troque-este-token"
+// HTTPS: por padrão o certificado do Google é validado (google_ca.h).
+// Descomente só para teste/diagnóstico (cifra, mas não confere o servidor):
+// #define LOG_TLS_INSEGURO
 // Nome deste leitor na planilha
 #define DISPOSITIVO "porta-01"
 

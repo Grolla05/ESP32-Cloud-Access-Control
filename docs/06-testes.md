@@ -9,7 +9,7 @@ make -C tests            # Linux / macOS / CI
 mingw32-make -C tests    # Windows (MSYS2 UCRT64)
 ```
 
-## O que é testado (56 testes)
+## O que é testado (60 testes)
 
 | Arquivo | Testes | O que cobre |
 | --- | :---: | --- |
@@ -18,6 +18,7 @@ mingw32-make -C tests    # Windows (MSYS2 UCRT64)
 | `test_evento_json.cpp` | 8 | JSON completo byte a byte, `null` sem NTP, evento de bloqueio, nomes dos eventos, escape de aspas/barra/controle, nunca contém a sequência, buffer pequeno |
 | `test_timestamp.cpp` | 10 | ISO 8601 com fuso (Brasília, UTC, +05:30), virada de ano pelo fuso, 29 de fevereiro, limite do `uint32_t`, formato curto da OLED, durações, epoch válido |
 | `test_sha256.cpp` | 5 | Vetores oficiais do FIPS 180-4, incluindo 1 milhão de `a` em pedaços |
+| `test_google_ca.cpp` | 4 | Bundle de raízes do `setCACert`: duas raízes, base64 válido, DER completo, nomes GTS R1/R4, linhas PEM ≤ 64 colunas |
 | `test_debounce.cpp` | 5 | Ruído ignorado, borda única, soltar não conta, overflow do `millis()` |
 
 Fica de fora (teste manual na placa): Wi-Fi, NTP, HTTPS, Apps Script, NVS real, OLED, buzzer e relé.

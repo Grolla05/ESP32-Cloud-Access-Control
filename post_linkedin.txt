@@ -7,9 +7,9 @@ O que tem no projeto:
 • Bloqueio com backoff crescente: 30 s, 60 s, 2 min… até 15 min, e sobrevive a um reboot
 • Feedback com LEDs, buzzer e OLED mostrando só ****
 • Horário real via NTP em cada evento
-• Log por HTTP POST JSON para um Web App do Google Apps Script, sem servidor próprio
+• Log por HTTPS POST JSON (certificado validado) para um Web App do Google Apps Script, sem servidor próprio
 • Fila offline gravada na memória flash (NVS): sem Wi-Fi, nada se perde
-• Lógica separada do hardware, com 56 testes automatizados (Unity)
+• Lógica separada do hardware, com 60 testes automatizados (Unity)
 • CI no GitHub Actions: roda os testes e compila o firmware para ESP32 a cada push
 • Esquemático no LTspice e documentação no GitHub
 
